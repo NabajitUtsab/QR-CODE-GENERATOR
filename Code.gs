@@ -25,7 +25,7 @@ function doPost(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const tz = ss.getSpreadsheetTimeZone();
     const now = new Date();
-    const tabName = Utilities.formatDate(now, tz, "yyyy-MM-dd");
+    const tabName = Utilities.formatDate(now, tz, "dd-MM-yyyy");
 
     let sheet = ss.getSheetByName(tabName);
     if (!sheet) {
@@ -35,8 +35,8 @@ function doPost(e) {
     }
 
     const row = data.row.concat([
-      Utilities.formatDate(now, tz, "yyyy-MM-dd"),
-      Utilities.formatDate(now, tz, "HH:mm:ss"),
+      Utilities.formatDate(now, tz, "dd-MM-yyyy"),
+      Utilities.formatDate(now, tz, "hh:mm:ss a"),
       data.section || ""
     ]);
     const r = sheet.getLastRow() + 1;
